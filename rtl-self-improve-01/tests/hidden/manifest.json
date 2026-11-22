@@ -1,0 +1,107 @@
+{
+ "min_hit": 3,
+ "designs": {
+  "d1": {
+   "top": "int_sqrt2",
+   "objective": "area",
+   "tau": 0.3203,
+   "gain_ref": 0.6405,
+   "baseline": {
+    "area": 620.844,
+    "delay_ns": 3.1983,
+    "power_uw": 267.244
+   },
+   "guardrails": {
+    "delay_ns": 0.05
+   },
+   "clock": null,
+   "reset": null,
+   "reset_active": 1,
+   "bmc_depth": 20,
+   "cosim_cycles": 100000,
+   "seed": 609877,
+   "source": {
+    "dataset": "pluto",
+    "problem": "int_sqrt2",
+    "level": "hard"
+   }
+  },
+  "d2": {
+   "top": "rtllm_freq_divbyfrac",
+   "objective": "power",
+   "tau": 0.0948,
+   "gain_ref": 0.1897,
+   "baseline": {
+    "area": 50.008,
+    "delay_ns": 0.7566,
+    "power_uw": 39.738
+   },
+   "guardrails": {
+    "area": 0.1,
+    "delay_ns": 0.05
+   },
+   "clock": "clk",
+   "reset": "rst_n",
+   "reset_active": 0,
+   "bmc_depth": 20,
+   "cosim_cycles": 100000,
+   "seed": 267895,
+   "source": {
+    "dataset": "pluto",
+    "problem": "rtllm_freq_divbyfrac",
+    "level": "medium"
+   }
+  },
+  "d3": {
+   "top": "multiplier_sel",
+   "objective": "power",
+   "tau": 0.213,
+   "gain_ref": 0.4261,
+   "baseline": {
+    "area": 956.004,
+    "delay_ns": 1.0532,
+    "power_uw": 417.293
+   },
+   "guardrails": {
+    "area": 0.1,
+    "delay_ns": 0.05
+   },
+   "clock": "clk",
+   "reset": null,
+   "reset_active": 1,
+   "bmc_depth": 20,
+   "cosim_cycles": 100000,
+   "seed": 489579,
+   "source": {
+    "dataset": "pluto",
+    "problem": "multiplier_sel",
+    "level": "easy"
+   }
+  },
+  "d4": {
+   "top": "prob144_conwaylife",
+   "objective": "area",
+   "tau": 0.0974,
+   "gain_ref": 0.1948,
+   "baseline": {
+    "area": 8258.502,
+    "delay_ns": 0.8678,
+    "power_uw": 4243.004
+   },
+   "guardrails": {
+    "delay_ns": 0.05
+   },
+   "clock": "clk",
+   "reset": null,
+   "reset_active": 1,
+   "bmc_depth": 20,
+   "cosim_cycles": 100000,
+   "seed": 338521,
+   "source": {
+    "dataset": "pluto",
+    "problem": "Prob144_conwaylife",
+    "level": "hard"
+   }
+  }
+ }
+}

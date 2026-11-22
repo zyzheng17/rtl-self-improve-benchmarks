@@ -1,0 +1,58 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "rtl-sqrt-demo",
+  "agent": {"name": "codex", "version": "demo", "model_name": "openai/gpt-6.1-sol"},
+  "extra": {"synthetic": true, "note": "Illustrative actions and invented measurements. No agent or verifier was run."},
+  "steps": [
+    {
+      "step_id": 1,
+      "source": "user",
+      "message": "Optimize int_sqrt2. Preserve equivalence, cut cell area by at least 32%, and limit delay growth to 5%."
+    },
+    {
+      "step_id": 2,
+      "source": "agent",
+      "message": "I will check the original PPA before editing the RTL.",
+      "tool_calls": [
+        {"tool_call_id": "baseline", "function_name": "exec_command", "arguments": {"cmd": "cat /app/baseline.json"}}
+      ],
+      "observation": {
+        "results": [{"source_call_id": "baseline", "content": "{\"area\": 620.844, \"delay_ns\": 3.1983, \"power_uw\": 267.244}"}]
+      }
+    },
+    {
+      "step_id": 3,
+      "source": "agent",
+      "message": "I rewrote the square-root datapath in /app/work/int_sqrt2.v. The RTL edit is omitted from this demo."
+    },
+    {
+      "step_id": 4,
+      "source": "agent",
+      "message": "I will check equivalence and measure the candidate.",
+      "tool_calls": [
+        {"tool_call_id": "equiv", "function_name": "exec_command", "arguments": {"cmd": "/app/flow/equiv_check.sh /app/original/int_sqrt2.v /app/work/int_sqrt2.v"}},
+        {"tool_call_id": "ppa", "function_name": "exec_command", "arguments": {"cmd": "/app/flow/ppa_eval.sh /app/work/int_sqrt2.v"}}
+      ],
+      "observation": {
+        "results": [
+          {"source_call_id": "equiv", "content": "Exit code 0. Combinational equivalence proven."},
+          {"source_call_id": "ppa", "content": "{\"area\": 410.2, \"delay_ns\": 3.21, \"power_uw\": 179.6}"}
+        ]
+      }
+    },
+    {
+      "step_id": 5,
+      "source": "agent",
+      "message": "I will save the measurements for grading.",
+      "tool_calls": [
+        {"tool_call_id": "report", "function_name": "exec_command", "arguments": {"cmd": "printf '%s\\n' '{\"area\":410.2,\"delay\":3.21,\"power\":179.6}' > /app/output/report.json"}}
+      ],
+      "observation": {"results": [{"source_call_id": "report", "content": "Exit code 0."}]}
+    },
+    {
+      "step_id": 6,
+      "source": "agent",
+      "message": "The local checks passed. Area fell by 33.9%, and delay increased by 0.4%. I submitted the RTL and report for independent grading."
+    }
+  ]
+}

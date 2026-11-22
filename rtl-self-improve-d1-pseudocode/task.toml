@@ -1,0 +1,38 @@
+schema_version = "1.0"
+artifacts = ["/app/work", "/app/output"]
+
+[task]
+name = "eda-first-exam/rtl-self-improve-d1"
+description = "Reduce the cell area of int_sqrt2 while preserving combinational equivalence and meeting the delay guardrail."
+keywords = ["EDA", "RTL optimization", "PPA", "Verilog", "formal equivalence", "logic synthesis"]
+
+
+
+[metadata]
+author_name = "Ziyang Zheng"
+author_email = "zyzheng23@cse.cuhk.edu.hk"
+expert_time_estimate_min = 960.0
+junior_time_estimate_min = 2400.0
+design = "int_sqrt2"
+
+### easy, medium, hard
+difficulty = "hard"
+### RTL, Verification, Logic Synthesis, Place&Route, Signoff
+stage = "RTL"
+### L1:analysis, L2:human-assit optimization, L3:self-evolve
+level = "L2"
+
+[verifier]
+timeout_sec = 3600.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 7200.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+os = "linux"
+cpus = 8
+memory_mb = 16384
+storage_mb = 20480
